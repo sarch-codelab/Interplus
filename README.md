@@ -9,11 +9,14 @@ vanilla, sin frameworks. Contenido basado en el sitio actual
 ## Ver el sitio
 
 ```bash
-python3 -m http.server 3000 --bind 0.0.0.0
+python3 serve.py
 # http://localhost:3000
 ```
 
-No hay build ni dependencias: se puede publicar en Vercel, Netlify, cPanel o GitHub Pages
+`serve.py` envía `Cache-Control: no-store` para que la vista previa siempre cargue la última
+versión. También se puede usar `python3 -m http.server 3000 --bind 0.0.0.0`.
+
+No hay dependencias externas. Se puede publicar en Vercel, Netlify, cPanel o GitHub Pages
 apuntando a la raíz del repositorio.
 
 ## Dirección de diseño
@@ -33,13 +36,25 @@ El logo del cliente se usa en dos escalas:
 ## Estructura
 
 ```
-index.html                  Contenido y secciones
-assets/css/styles.css       Sistema visual completo (tokens, componentes, responsive)
+index.html                  Contenido y secciones (con el CSS ya incrustado)
+build.py                    Incrusta assets/css/styles.css en index.html
+serve.py                    Servidor local de vista previa, sin caché
+assets/css/styles.css       Fuente del sistema visual (editar aquí y ejecutar build.py)
 assets/js/main.js           Menú, acordeón, verificador de cobertura y formulario → WhatsApp
 assets/fonts/               Archivo, Instrument Sans y JetBrains Mono (woff2)
 assets/img/                 hero-family, technician y coverage-la-ceiba
 assets/img/brand/           logo-full.webp, globe.webp, favicon.png, apple-touch-icon.png
 ```
+
+El CSS se incorpora dentro de `index.html` para que la página no dependa de una petición
+externa al `.css` (algunas vistas previas la cachean o la bloquean). Después de editar
+`assets/css/styles.css`, ejecutar:
+
+```bash
+python3 build.py
+```
+
+El JS sigue en `assets/js/main.js`.
 
 ## Qué incluye
 
@@ -85,15 +100,17 @@ assets/img/brand/           logo-full.webp, globe.webp, favicon.png, apple-touch
    cliente tiene fotos reales de instalaciones, oficina o clientes, reemplazarlas manteniendo
    los nombres de archivo (`assets/img/hero-family.jpg`, `technician.jpg`,
    `coverage-la-ceiba.jpg`).
-6. **Redes sociales:** se quitaron los enlaces de Instagram y Facebook para no dejar `#` en
+6. **CSS:** si se edita `assets/css/styles.css`, ejecutar `python3 build.py` antes de publicar;
+   el HTML es el que lleva el CSS incrustado.
+7. **Redes sociales:** se quitaron los enlaces de Instagram y Facebook para no dejar `#` en
    producción. Agregar las URLs reales en el pie si existen.
-7. **Legal:** “Términos” y “Privacidad” enlazan a `interplus.odoo.com/terms` y `/privacy`.
+8. **Legal:** “Términos” y “Privacidad” enlazan a `interplus.odoo.com/terms` y `/privacy`.
    Cambiar por las páginas definitivas del dominio nuevo.
-8. **OG / dominio:** `og:image` usa una ruta relativa. Al publicar, conviene cambiarla por una
+9. **OG / dominio:** `og:image` usa una ruta relativa. Al publicar, conviene cambiarla por una
    URL absoluta y añadir `url` al JSON-LD.
-9. **Formulario:** no hay backend; abre WhatsApp con el mensaje preparado. Si se quiere correo o
+10. **Formulario:** no hay backend; abre WhatsApp con el mensaje preparado. Si se quiere correo o
    CRM, sustituir el `submit` de `main.js` por un `fetch` al endpoint correspondiente.
-10. **Horarios:** el sitio no publica un horario de atención, por eso no se incluyó.
+11. **Horarios:** el sitio no publica un horario de atención, por eso no se incluyó.
 
 ## Créditos
 
