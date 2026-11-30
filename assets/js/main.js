@@ -125,6 +125,34 @@
     }
   });
 
+  /* ---------- barra móvil de contacto ---------- */
+  const contactSection = $('#contacto');
+  const mobileBar = $('#mobileBar');
+
+  if (mobileBar) {
+    let barThreshold = 600;
+    const setBarThreshold = () => {
+      const hero = document.querySelector('.hero');
+      barThreshold = (hero ? hero.offsetHeight : 700) - 60;
+    };
+    const syncBar = () => {
+      document.body.classList.toggle('bar-on', window.scrollY > barThreshold);
+    };
+    setBarThreshold();
+    syncBar();
+    window.addEventListener('scroll', syncBar, { passive: true });
+    window.addEventListener('resize', () => { setBarThreshold(); syncBar(); });
+  }
+
+  if (contactSection && mobileBar && 'IntersectionObserver' in window) {
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        document.body.classList.toggle('contact-visible', entry.isIntersecting);
+      });
+    }, { rootMargin: '0px 0px -30% 0px', threshold: 0 });
+    barObserver.observe(contactSection);
+  }
+
   /* ---------- formulario de contacto ---------- */
   const form = $('#leadForm');
   const success = $('#formSuccess');

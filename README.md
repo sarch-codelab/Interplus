@@ -26,6 +26,11 @@ Editorial y corporativa, sin efectos de plantilla: fondo papel (`#F6F5F1`), tint
 **Instrument Sans** y etiquetas en **JetBrains Mono**, las tres autoalojadas. Sin degradados,
 neones, marquesinas ni animaciones de cursor.
 
+La sección de TV es una banda a sangre en tinta con fotografía de sala y un distintivo
+Canal 50; el plan Residencial se invierte en tinta para marcar la recomendación. La cobertura
+va sobre un azul muy claro y, en móvil, aparece una barra fija con el precio de entrada y
+WhatsApp después de pasar el hero.
+
 El logo del cliente se usa en dos escalas:
 
 - **Cabecera:** recorte circular del globo (`assets/img/brand/globe.webp`) + logotipo
@@ -42,7 +47,7 @@ serve.py                    Servidor local de vista previa, sin caché
 assets/css/styles.css       Fuente del sistema visual (editar aquí y ejecutar build.py)
 assets/js/main.js           Menú, acordeón, verificador de cobertura y formulario → WhatsApp
 assets/fonts/               Archivo, Instrument Sans y JetBrains Mono (woff2)
-assets/img/                 hero-family, technician y coverage-la-ceiba
+assets/img/                 hero-family, tv-room, technician y coverage-la-ceiba
 assets/img/brand/           logo-full.webp, globe.webp, favicon.png, apple-touch-icon.png
 ```
 
@@ -96,9 +101,9 @@ El JS sigue en `assets/js/main.js`.
    del sitio; confirmar vigencia y condiciones. Si cambia, editar el bloque `.promo`.
 4. **Cobertura:** la lista de zonas está en `ZONES` (`assets/js/main.js`) y en el `<datalist>` de
    `#cobertura`. Es orientativa: confirmar colonias y municipios con el cliente.
-5. **Fotografías:** las tres fotos son imágenes de apoyo generadas para este mockup. Si el
+5. **Fotografías:** las cuatro fotos son imágenes de apoyo generadas para este mockup. Si el
    cliente tiene fotos reales de instalaciones, oficina o clientes, reemplazarlas manteniendo
-   los nombres de archivo (`assets/img/hero-family.jpg`, `technician.jpg`,
+   los nombres de archivo (`assets/img/hero-family.jpg`, `tv-room.jpg`, `technician.jpg`,
    `coverage-la-ceiba.jpg`).
 6. **CSS:** si se edita `assets/css/styles.css`, ejecutar `python3 build.py` antes de publicar;
    el HTML es el que lleva el CSS incrustado.
