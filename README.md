@@ -1,12 +1,10 @@
 # INTERPLUS HN — Landing page
 
-Landing page hecha a la medida para **INTERPLUS HN**: internet, televisión por cable, IPTV y su Canal 50
-en La Ceiba y el departamento de Atlántida. Sin frameworks ni plantillas: HTML semántico, CSS propio y
-JavaScript vanilla. Ligera, responsive y lista para publicar en cualquier hosting estático (Vercel,
-Netlify, cPanel, GitHub Pages).
-
-**Contenido basado en el sitio actual [interplus.odoo.com](https://interplus.odoo.com/):**
-`/pricing`, `/canales`, `/servicios-especiales`, `/our-services` y `/contactus`.
+Landing page hecha a la medida para **INTERPLUS HN**: internet, televisión por cable, IPTV y su
+Canal 50 en La Ceiba y el departamento de Atlántida. HTML semántico, CSS propio y JavaScript
+vanilla, sin frameworks. Contenido basado en el sitio actual
+[interplus.odoo.com](https://interplus.odoo.com/) (`/pricing`, `/canales`,
+`/servicios-especiales`, `/our-services` y `/contactus`).
 
 ## Ver el sitio
 
@@ -15,57 +13,90 @@ python3 -m http.server 3000 --bind 0.0.0.0
 # http://localhost:3000
 ```
 
+No hay build ni dependencias: se puede publicar en Vercel, Netlify, cPanel o GitHub Pages
+apuntando a la raíz del repositorio.
+
+## Dirección de diseño
+
+Editorial y corporativa, sin efectos de plantilla: fondo papel (`#F6F5F1`), tinta
+(`#0D1B2A`) y el azul de la marca (`#0F5BD8`). Titulares en **Archivo**, texto en
+**Instrument Sans** y etiquetas en **JetBrains Mono**, las tres autoalojadas. Sin degradados,
+neones, marquesinas ni animaciones de cursor.
+
+El logo del cliente se usa en dos escalas:
+
+- **Cabecera:** recorte circular del globo (`assets/img/brand/globe.webp`) + logotipo
+  tipográfico `INTERPLUS HN`, porque el logo completo pierde legibilidad por debajo de ~150 px.
+- **Pie de página:** logo completo a 220 px (`assets/img/brand/logo-full.webp`), donde sí se lee.
+- **Favicon / apple-touch-icon:** el mismo globo recortado.
+
 ## Estructura
 
 ```
-index.html                 Contenido y secciones
-assets/css/styles.css      Sistema visual completo (tokens, componentes, responsive)
-assets/js/main.js          Interacciones (menú, reveal, contadores, slider, cobertura, formulario)
-assets/fonts/              Sora, Instrument Sans y JetBrains Mono autoalojadas (woff2)
-assets/img/                Fotografías generadas a la medida + textura de tejido
-assets/img/logo-mark.svg   Isotipo abstracto (señal + plus)
+index.html                  Contenido y secciones
+assets/css/styles.css       Sistema visual completo (tokens, componentes, responsive)
+assets/js/main.js           Menú, acordeón, verificador de cobertura y formulario → WhatsApp
+assets/fonts/               Archivo, Instrument Sans y JetBrains Mono (woff2)
+assets/img/                 hero-family, technician y coverage-la-ceiba
+assets/img/brand/           logo-full.webp, globe.webp, favicon.png, apple-touch-icon.png
 ```
 
 ## Qué incluye
 
-- **Hero** con visual de fibra, tarjeta de señal en vivo (Canal 50) y promo de temporada.
-- **Planes reales**: Básico L 600, Residencial L 800 y Empresarial L 1,250, con recomendador interactivo.
-- **TV cable e IPTV** con los servicios reales: Canal 50 propio, IPTV, canales nacionales y programas cristianos.
-- **Bento de experiencia** con imágenes y testimonio.
-- **Cobertura** con verificador de colonias y municipios de La Ceiba / Atlántida, y mapa con pines animados.
-- **Proceso en 3 pasos**, testimonios, FAQ en acordeón y formulario que arma el mensaje de WhatsApp.
-- Botón flotante de WhatsApp, menú móvil, animaciones con `prefers-reduced-motion`, foco visible y textos alt.
-- Autoalojado: cero peticiones a terceros (fuentes incluidas). Menos de 2 MB en la primera visita.
-- Datos estructurados `InternetServiceProvider` (JSON-LD) para buscadores.
-- Auditado con axe-core: 0 violaciones WCAG 2 A/AA. Sin desbordamiento horizontal de 320 px a 1920 px.
+- Portada con foto de familia, titular local y franja de precios reales.
+- Banda de datos: 100 % ceibeños, Canal 50, internet + TV, cobertura en Atlántida.
+- **Planes reales**: Básico L 600, Residencial L 800 (destacado) y Empresarial L 1,250.
+- Promoción del sitio: 3 meses de internet gratis y canales premium el primer mes.
+- **TV**: Canal 50, IPTV propia, canales nacionales/deportes y programas cristianos.
+- **Cobertura**: buscador por colonia o municipio, lista de Atlántida y mapa de La Ceiba.
+- Servicio local, proceso en tres pasos, FAQ en acordeón y formulario que arma el mensaje
+  de WhatsApp con nombre, teléfono, zona y plan.
+- Menú móvil a pantalla completa, foco visible, `prefers-reduced-motion` y textos alt.
+- Datos estructurados `InternetServiceProvider` (JSON-LD).
 
 ## Datos tomados del sitio actual
 
-- **Contacto:** WhatsApp/teléfono **+504 9944-0637** y dirección **Res. Toronjal, La Ceiba, Honduras**.
-- **Planes:** Básico L 600, Residencial L 800, Empresarial L 1,250 (mensuales).
-- **Servicios:** internet, señal televisiva, Canal 50 propio, IPTV, programas cristianos.
+- **Contacto:** WhatsApp/teléfono **+504 9944-0637**; **Res. Toronjal, La Ceiba, Honduras**.
+- **Planes:** Básico L 600, Residencial L 800, Empresarial L 1,250 al mes.
+- **Servicios:** internet, TV cable, Canal 50 propio, IPTV y programas cristianos.
 - **Cobertura:** cablería a nivel departamental (La Ceiba y Atlántida).
+- El sitio no publica velocidades en Mbps ni un correo funcional, así que la página no inventa
+  esas cifras y usa WhatsApp como canal principal.
 
-El sitio no publica velocidades en Mbps ni un correo funcional (muestra `info@sucompañía.example.com`),
-así que la página evita cifras de velocidad y usa el WhatsApp como canal principal.
+## QA
 
-## Antes de publicar (importante)
+- **axe-core:** 0 violaciones WCAG 2.0/2.1 A y AA en 320, 390, 768, 1440 y 1920 px.
+- **Sin desbordamiento horizontal** entre 320 y 1920 px.
+- Probados: menú móvil (abrir/cerrar con Escape y devolver foco), acordeón, verificador de
+  cobertura (acierto y fallo), validación del formulario y mensaje de WhatsApp.
+- Peso aproximado de la primera visita: **< 1 MB**; todo autoalojado, sin peticiones a terceros.
 
-Estos puntos conviene verificarlos con el cliente:
+## Antes de publicar
 
-1. **WhatsApp:** `assets/js/main.js` → `const WHATSAPP = '50499440637';` (código de país + número, sin `+`).
-   Los enlaces del HTML se actualizan solos a partir de esa constante.
-2. **Teléfono y dirección:** ya están los del sitio; revisar que sigan vigentes.
-3. **Precios y nombre de los planes:** en `index.html`, sección `#planes` y `PLANS` en `assets/js/main.js`.
-4. **Cobertura:** lista `ZONES` en `assets/js/main.js` y etiquetas de `#cobertura`. Confirmar las colonias
-   y municipios donde ya hay red.
-5. **Promoción:** “3 meses de internet gratis + canales premium el primer mes” proviene de la home del sitio.
-   Confirmar vigencia y condiciones antes de publicar.
-6. **Testimonios y cifras:** los nombres, colonias y citas son de ejemplo; reemplázalos por clientes reales.
-7. **Redes sociales y enlaces legales:** footer (Instagram, Facebook, términos, privacidad) están en `#`.
-8. **Formulario:** hoy abre WhatsApp con los datos; si prefieres correo o CRM, cambia el `submit` en
-   `main.js` por un `fetch` a tu endpoint.
+1. **WhatsApp:** `assets/js/main.js` → `const WHATSAPP = '50499440637';` (país + número, sin `+`).
+   Los enlaces del HTML toman ese valor automáticamente.
+2. **Precios y textos de planes:** en `index.html`, sección `#internet`. Confirmar nombres,
+   precios y que “instalación gratis” aplique al plan Residencial.
+3. **Promoción:** “3 meses de internet gratis + canales premium el primer mes” viene de la home
+   del sitio; confirmar vigencia y condiciones. Si cambia, editar el bloque `.promo`.
+4. **Cobertura:** la lista de zonas está en `ZONES` (`assets/js/main.js`) y en el `<datalist>` de
+   `#cobertura`. Es orientativa: confirmar colonias y municipios con el cliente.
+5. **Fotografías:** las tres fotos son imágenes de apoyo generadas para este mockup. Si el
+   cliente tiene fotos reales de instalaciones, oficina o clientes, reemplazarlas manteniendo
+   los nombres de archivo (`assets/img/hero-family.jpg`, `technician.jpg`,
+   `coverage-la-ceiba.jpg`).
+6. **Redes sociales:** se quitaron los enlaces de Instagram y Facebook para no dejar `#` en
+   producción. Agregar las URLs reales en el pie si existen.
+7. **Legal:** “Términos” y “Privacidad” enlazan a `interplus.odoo.com/terms` y `/privacy`.
+   Cambiar por las páginas definitivas del dominio nuevo.
+8. **OG / dominio:** `og:image` usa una ruta relativa. Al publicar, conviene cambiarla por una
+   URL absoluta y añadir `url` al JSON-LD.
+9. **Formulario:** no hay backend; abre WhatsApp con el mensaje preparado. Si se quiere correo o
+   CRM, sustituir el `submit` de `main.js` por un `fetch` al endpoint correspondiente.
+10. **Horarios:** el sitio no publica un horario de atención, por eso no se incluyó.
 
 ## Créditos
 
-Fotografías e imagen de textura generadas a la medida para este proyecto (libres de licencias de stock).
+- Logo: archivo proporcionado por INTERPLUS HN; se generaron recortes y versiones para web.
+- Fotografías: generadas a la medida como material provisional.
+- Tipografías: Archivo, Instrument Sans y JetBrains Mono (SIL Open Font License).

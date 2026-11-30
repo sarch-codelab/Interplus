@@ -4,227 +4,88 @@
 (() => {
   'use strict';
 
-  /* Configura aquí el número real (código de país + número, sin + ni espacios) */
   const WHATSAPP = '50499440637';
 
-  document.documentElement.classList.add('js-reveal');
-
-  const $  = (sel, ctx = document) => ctx.querySelector(sel);
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const waLink = (text) =>
-    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
-  /* ---------- año + enlaces WhatsApp ---------- */
+  /* ---------- año ---------- */
   const year = $('#year');
   if (year) year.textContent = new Date().getFullYear();
 
+  /* ---------- enlaces de WhatsApp ---------- */
   $$('[data-wa]').forEach((el) => {
     const plan = el.dataset.plan;
     const msg = plan
-      ? `¡Hola INTERPLUS! Me interesa el plan ${plan}. ¿Me pueden dar disponibilidad en mi colonia?`
+      ? `¡Hola INTERPLUS! Me interesa: ${plan}. ¿Me pueden confirmar cobertura y condiciones?`
       : '¡Hola INTERPLUS! Quiero información sobre internet, TV cable e IPTV.';
     el.setAttribute('href', waLink(msg));
     el.setAttribute('target', '_blank');
     el.setAttribute('rel', 'noopener');
   });
 
-  /* ---------- header + barra de progreso ---------- */
+  /* ---------- cabecera al hacer scroll ---------- */
   const header = $('#header');
-  const bar = $('#scrollBar');
-  let ticking = false;
-
   const onScroll = () => {
-    const y = window.scrollY;
-    header?.classList.toggle('is-scrolled', y > 24);
-    if (bar) {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
-    }
-    ticking = false;
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
   };
-  window.addEventListener('scroll', () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
   /* ---------- menú móvil ---------- */
-  const toggle = $('#navToggle');
-  const nav = $('#primaryNav');
-  const closeNav = () => {
-    document.body.classList.remove('nav-open');
-    toggle?.setAttribute('aria-expanded', 'false');
-    toggle?.setAttribute('aria-label', 'Abrir menú');
-  };
-  toggle?.addEventListener('click', () => {
-    const open = document.body.classList.toggle('nav-open');
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  });
-  $$('a', nav).forEach((a) => a.addEventListener('click', closeNav));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeNav();
-  });
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) closeNav();
-  });
+  const menuBtn = $('#menuBtn');
+  const nav = $('#nav');
 
-  /* ---------- brillo que sigue al cursor ---------- */
-  const glow = $('.cursor-glow');
-  if (glow && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
-    let gx = window.innerWidth / 2, gy = window.innerHeight / 2;
-    let cx = gx, cy = gy;
-    window.addEventListener('pointermove', (e) => { gx = e.clientX; gy = e.clientY; }, { passive: true });
-    const loop = () => {
-      cx += (gx - cx) * 0.08;
-      cy += (gy - cy) * 0.08;
-      glow.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
-      requestAnimationFrame(loop);
-    };
-    loop();
-  }
-
-  /* ---------- inclinación suave del visual del hero ---------- */
-  const frame = $('#heroFrame');
-  if (frame && !reduceMotion && window.matchMedia('(hover: hover)').matches) {
-    const parent = frame.parentElement;
-    parent.addEventListener('pointermove', (e) => {
-      const r = parent.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width - 0.5;
-      const py = (e.clientY - r.top) / r.height - 0.5;
-      frame.style.setProperty('--ry', (px * 5).toFixed(2));
-      frame.style.setProperty('--rx', (-py * 5).toFixed(2));
-    });
-    parent.addEventListener('pointerleave', () => {
-      frame.style.setProperty('--ry', 0);
-      frame.style.setProperty('--rx', 0);
-    });
-  }
-
-  /* ---------- botones magnéticos ---------- */
-  if (!reduceMotion && window.matchMedia('(hover: hover)').matches) {
-    $$('.magnetic').forEach((btn) => {
-      btn.addEventListener('pointermove', (e) => {
-        const r = btn.getBoundingClientRect();
-        const x = (e.clientX - r.left - r.width / 2) * 0.16;
-        const y = (e.clientY - r.top - r.height / 2) * 0.22;
-        btn.style.transform = `translate(${x}px, ${y}px)`;
-      });
-      btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
-    });
-  }
-
-  /* ---------- contadores + medidor de velocidad ---------- */
-  const animateNumber = (el) => {
-    const target = parseFloat(el.dataset.target || '0');
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const duration = 1600;
-    const start = performance.now();
-    const fmt = (v) =>
-      decimals > 0
-        ? v.toFixed(decimals)
-        : Math.round(v).toLocaleString('es-HN');
-    if (reduceMotion) { el.textContent = fmt(target); return; }
-    const step = (now) => {
-      const p = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * eased);
-      if (p < 1) requestAnimationFrame(step);
-      else el.textContent = fmt(target);
-    };
-    requestAnimationFrame(step);
+  const closeMenu = () => {
+    document.body.classList.remove('menu-open');
+    if (menuBtn) {
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'Abrir menú');
+    }
   };
 
-  const speedValue = $('#speedValue');
-  const speedFill = $('#speedFill');
-  if (speedValue) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        animateNumber(speedValue);
-        if (speedFill) requestAnimationFrame(() => { speedFill.style.width = '94%'; });
-        io.disconnect();
-      });
-    }, { threshold: 0.4 });
-    io.observe(speedValue);
-    if (reduceMotion && speedFill) speedFill.style.width = '94%';
-  }
-
-  /* ---------- reveal ---------- */
-  const revealEls = $$('[data-reveal]');
-  if (reduceMotion || !('IntersectionObserver' in window)) {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.14, rootMargin: '0px 0px -40px 0px' });
-    revealEls.forEach((el) => io.observe(el));
-  }
-
-  /* ---------- contadores de la franja de datos ---------- */
-  const counters = $$('.count');
-  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateNumber(entry.target);
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    counters.forEach((c) => io.observe(c));
-  } else {
-    counters.forEach((c) => {
-      const d = parseInt(c.dataset.decimals || '0', 10);
-      c.textContent = d
-        ? parseFloat(c.dataset.target).toFixed(d)
-        : parseInt(c.dataset.target, 10).toLocaleString('es-HN');
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', () => {
+      const open = document.body.classList.toggle('menu-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      if (open) requestAnimationFrame(() => $('a', nav)?.focus());
+    });
+    $$('a', nav).forEach((link) => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
+        closeMenu();
+        menuBtn.focus();
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) closeMenu();
     });
   }
 
-  /* ---------- recomendador de plan ---------- */
-  const range = $('#deviceRange');
-  const out = $('#deviceOut');
-  const recPlan = $('#recPlan');
-  const recLink = $('#recLink');
-  const PLANS = [
-    { max: 4,  name: 'Básico',       url: '#plan-basico',      price: 'L 600' },
-    { max: 10, name: 'Residencial',  url: '#plan-residencial', price: 'L 800' },
-    { max: 20, name: 'Empresarial',  url: '#plan-empresarial', price: 'L 1,250' },
-  ];
-
-  const updateRange = () => {
-    if (!range) return;
-    const v = parseInt(range.value, 10);
-    const pct = ((v - range.min) / (range.max - range.min)) * 100;
-    range.style.setProperty('--fill', `${pct}%`);
-    if (out) out.textContent = `${v} dispositivo${v === 1 ? '' : 's'}`;
-    const plan = PLANS.find((p) => v <= p.max) || PLANS[PLANS.length - 1];
-    if (recPlan) recPlan.textContent = plan.name;
-    if (recLink) { recLink.textContent = `Ver ${plan.name} · ${plan.price} →`; recLink.setAttribute('href', plan.url); }
-  };
-  range?.addEventListener('input', updateRange);
-  updateRange();
+  /* ---------- acordeón de preguntas ---------- */
+  const faqs = $$('.faq-item');
+  faqs.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (item.open) faqs.forEach((other) => { if (other !== item) other.open = false; });
+    });
+  });
 
   /* ---------- verificador de cobertura ---------- */
   const ZONES = [
     'la ceiba', 'la ceiba centro', 'barrio el imani', 'colonia satuye',
     'colonia 19 de septiembre', 'barrio la isla', 'residencial toronjal',
     'colonia las colinas', 'barrio solares nuevos', 'colonia zacate',
-    'colonia la florida', 'barrio el centro', 'el porvenir', 'esparta',
-    'la masica', 'san francisco', 'tela', 'arizona', 'jutiapa', 'sambo creek',
-    'corozal', 'atlantida', 'barrio la gloria', 'colonia maria auxiliadora',
-    'residencial los almendros', 'barrio el benque',
+    'barrio el centro', 'barrio la gloria', 'colonia maria auxiliadora',
+    'el porvenir', 'esparta', 'la masica', 'san francisco', 'tela',
+    'arizona', 'jutiapa', 'sambo creek', 'corozal', 'atlantida',
+    'res toronjal', 'toronjal', 'col satuye', 'la ceiba atlantida',
   ];
 
-  const normalize = (str) =>
-    str.toLowerCase()
+  const normalize = (value) =>
+    value.toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9\s]/g, ' ')
       .replace(/\s+/g, ' ')
@@ -237,50 +98,48 @@
   zoneForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     const raw = (zoneInput?.value || '').trim();
+    const clean = raw.replace(/[<>]/g, '');
+
     if (raw.length < 3) {
       if (zoneResult) {
         zoneResult.className = 'zone-result no';
-        zoneResult.textContent = 'Escribe al menos el nombre de tu colonia para poder verificarla.';
+        zoneResult.textContent = 'Escribe tu colonia o municipio para verificarlo.';
       }
       zoneInput?.focus();
       return;
     }
+
     const q = normalize(raw);
-    const covered = ZONES.some((z) => z.includes(q) || q.includes(z));
+    const covered = ZONES.some((zone) => zone.includes(q) || q.includes(zone));
+
     if (zoneResult) {
       if (covered) {
         zoneResult.className = 'zone-result ok';
-        zoneResult.innerHTML = `¡Buenas noticias! Ya tenemos cobertura en <strong>${raw.replace(/[<>]/g, '')}</strong>. ` +
-          `Coordinamos tu instalación. <a href="${waLink(`¡Hola! Verifiqué cobertura en ${raw} y quiero contratar.`)}" target="_blank" rel="noopener">Agendar por WhatsApp →</a>`;
+        zoneResult.innerHTML = `Tenemos cobertura en <strong>${clean}</strong>. Coordinamos la instalación al contratar. ` +
+          `<a href="${waLink(`¡Hola! Verifiqué cobertura en ${raw} y quiero contratar.`)}" target="_blank" rel="noopener">Continuar por WhatsApp →</a>`;
       } else {
         zoneResult.className = 'zone-result no';
-        zoneResult.innerHTML = `Todavía no llegamos a <strong>${raw.replace(/[<>]/g, '')}</strong>, pero estamos creciendo en Atlántida. ` +
-          `<a href="${waLink(`¡Hola! Quisiera que INTERPLUS llegue a ${raw}. ¿Cuándo estará disponible?`)}" target="_blank" rel="noopener">Avísame cuando llegue →</a>`;
+        zoneResult.innerHTML = `Aún no tenemos red confirmada en <strong>${clean}</strong>. Escríbenos y verificamos tu zona. ` +
+          `<a href="${waLink(`¡Hola! Quiero saber si hay cobertura en ${raw}.`)}" target="_blank" rel="noopener">Consultar →</a>`;
       }
     }
-  });
-
-  /* ---------- acordeón FAQ (uno a la vez) ---------- */
-  const faqs = $$('.faq-item');
-  faqs.forEach((item) => {
-    item.addEventListener('toggle', () => {
-      if (item.open) faqs.forEach((other) => { if (other !== item) other.open = false; });
-    });
   });
 
   /* ---------- formulario de contacto ---------- */
   const form = $('#leadForm');
   const success = $('#formSuccess');
 
-  const setError = (name, msg) => {
+  const setError = (name, message) => {
     const input = $(`#${name}`);
     const errorEl = $(`[data-error-for="${name}"]`);
-    input?.closest('.field')?.classList.toggle('invalid', Boolean(msg));
-    if (errorEl) errorEl.textContent = msg || '';
+    input?.closest('.field')?.classList.toggle('invalid', Boolean(message));
+    input?.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (errorEl) errorEl.textContent = message || '';
   };
 
   form?.addEventListener('submit', (e) => {
     e.preventDefault();
+
     const name = $('#name');
     const phone = $('#phone');
     const zone = $('#zone');
@@ -297,7 +156,7 @@
     } else setError('phone', '');
 
     if (!zone.value.trim() || zone.value.trim().length < 3) {
-      setError('zone', 'Indica tu colonia o zona.'); valid = false;
+      setError('zone', 'Indica tu colonia o municipio.'); valid = false;
     } else setError('zone', '');
 
     if (!valid) {
@@ -306,40 +165,19 @@
     }
 
     const msg =
-      `¡Hola INTERPLUS! Quiero contratar un plan.\n\n` +
+      '¡Hola INTERPLUS! Quiero contratar un plan.\n\n' +
       `• Nombre: ${name.value.trim()}\n` +
       `• Teléfono: ${phone.value.trim()}\n` +
-      `• Colonia: ${zone.value.trim()}\n` +
+      `• Zona: ${zone.value.trim()}\n` +
       `• Plan: ${plan.value}\n\n` +
-      `¿Me confirman cobertura y fecha de instalación?`;
+      '¿Me confirman cobertura y fecha de instalación?';
 
     window.open(waLink(msg), '_blank', 'noopener');
 
     if (success) {
-      success.textContent = `¡Listo, ${name.value.trim().split(' ')[0]}! Abrimos WhatsApp con tus datos. Si no se abrió, escríbenos al mismo número.`;
+      success.textContent = `Listo, ${name.value.trim().split(' ')[0]}. Abrimos WhatsApp con tus datos; si no se abrió, escríbenos al +504 9944-0637.`;
       success.classList.add('show');
     }
     form.reset();
   });
-
-  /* ---------- resaltado de la sección activa ---------- */
-  const navLinks = $$('.primary-nav a[href^="#"]');
-  const navSections = navLinks
-    .map((a) => ({ link: a, section: document.querySelector(a.getAttribute('href')) }))
-    .filter((item) => item.section);
-
-  if (navSections.length) {
-    const setActiveNav = () => {
-      const probe = window.scrollY + window.innerHeight * 0.34;
-      let current = null;
-      navSections.forEach(({ link, section }) => {
-        const top = section.getBoundingClientRect().top + window.scrollY;
-        const bottom = top + section.offsetHeight;
-        if (top <= probe && bottom > window.scrollY + 140) current = link;
-      });
-      navLinks.forEach((a) => a.classList.toggle('is-active', a === current));
-    };
-    window.addEventListener('scroll', () => requestAnimationFrame(setActiveNav), { passive: true });
-    setActiveNav();
-  }
 })();
