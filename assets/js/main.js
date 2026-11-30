@@ -5,7 +5,7 @@
   'use strict';
 
   /* Configura aquí el número real (código de país + número, sin + ni espacios) */
-  const WHATSAPP = '50400000000';
+  const WHATSAPP = '50499440637';
 
   document.documentElement.classList.add('js-reveal');
 
@@ -24,7 +24,7 @@
     const plan = el.dataset.plan;
     const msg = plan
       ? `¡Hola INTERPLUS! Me interesa el plan ${plan}. ¿Me pueden dar disponibilidad en mi colonia?`
-      : '¡Hola INTERPLUS! Quiero información sobre internet de fibra y TV cable.';
+      : '¡Hola INTERPLUS! Quiero información sobre internet, TV cable e IPTV.';
     el.setAttribute('href', waLink(msg));
     el.setAttribute('target', '_blank');
     el.setAttribute('rel', 'noopener');
@@ -194,9 +194,9 @@
   const recPlan = $('#recPlan');
   const recLink = $('#recLink');
   const PLANS = [
-    { max: 4,  name: 'Esencial 300', url: '#plan-esencial', price: 'L 649' },
-    { max: 10, name: 'Ultra 600',    url: '#plan-ultra', price: 'L 899' },
-    { max: 20, name: 'Total 1000',   url: '#plan-total', price: 'L 1,249' },
+    { max: 4,  name: 'Básico',       url: '#plan-basico',      price: 'L 600' },
+    { max: 10, name: 'Residencial',  url: '#plan-residencial', price: 'L 800' },
+    { max: 20, name: 'Empresarial',  url: '#plan-empresarial', price: 'L 1,250' },
   ];
 
   const updateRange = () => {
@@ -214,13 +214,13 @@
 
   /* ---------- verificador de cobertura ---------- */
   const ZONES = [
-    'lomas del guijarro', 'colonia palmira', 'boulevard morazan', 'el trapiche',
-    'las minitas', 'colonia kennedy', 'hato de enmedio', 'villa nueva', 'la vega',
-    'el pedregal', 'loarque', 'residencial el sitio', 'comayaguela', 'tegucigalpa',
-    'valle de angeles', 'toncontin', 'florencia', 'loma linda', 'morazan',
-    'mall multi plaza', 'aguas claras', 'cerro grande', 'residencial maya',
-    'altos de la concepcion', 'santa rosa', 'el picacho', 'la concepcion',
-    'barrio el centro', 'colonia modelo',
+    'la ceiba', 'la ceiba centro', 'barrio el imani', 'colonia satuye',
+    'colonia 19 de septiembre', 'barrio la isla', 'residencial toronjal',
+    'colonia las colinas', 'barrio solares nuevos', 'colonia zacate',
+    'colonia la florida', 'barrio el centro', 'el porvenir', 'esparta',
+    'la masica', 'san francisco', 'tela', 'arizona', 'jutiapa', 'sambo creek',
+    'corozal', 'atlantida', 'barrio la gloria', 'colonia maria auxiliadora',
+    'residencial los almendros', 'barrio el benque',
   ];
 
   const normalize = (str) =>
@@ -250,11 +250,11 @@
     if (zoneResult) {
       if (covered) {
         zoneResult.className = 'zone-result ok';
-        zoneResult.innerHTML = `¡Buenas noticias! Ya tenemos fibra en <strong>${raw.replace(/[<>]/g, '')}</strong>. ` +
-          `Instalación disponible en 24–48 h. <a href="${waLink(`¡Hola! Verifiqué cobertura en ${raw} y quiero contratar.`)}" target="_blank" rel="noopener">Agendar por WhatsApp →</a>`;
+        zoneResult.innerHTML = `¡Buenas noticias! Ya tenemos cobertura en <strong>${raw.replace(/[<>]/g, '')}</strong>. ` +
+          `Coordinamos tu instalación. <a href="${waLink(`¡Hola! Verifiqué cobertura en ${raw} y quiero contratar.`)}" target="_blank" rel="noopener">Agendar por WhatsApp →</a>`;
       } else {
         zoneResult.className = 'zone-result no';
-        zoneResult.innerHTML = `Todavía no tenemos red en <strong>${raw.replace(/[<>]/g, '')}</strong>, pero estamos creciendo cada mes. ` +
+        zoneResult.innerHTML = `Todavía no llegamos a <strong>${raw.replace(/[<>]/g, '')}</strong>, pero estamos creciendo en Atlántida. ` +
           `<a href="${waLink(`¡Hola! Quisiera que INTERPLUS llegue a ${raw}. ¿Cuándo estará disponible?`)}" target="_blank" rel="noopener">Avísame cuando llegue →</a>`;
       }
     }

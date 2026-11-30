@@ -933,9 +933,12 @@ input[type="range"]::-moz-range-thumb {
   .plan-picker { padding: 1.1rem; }
   .picker-control { flex-direction: column; align-items: stretch; gap: .7rem; }
   #deviceOut { min-width: 0; text-align: left; }
-  .zone-input { flex-wrap: wrap; border-radius: 16px; padding: .7rem; }
-  .zone-input input { width: 100%; flex: 1 1 100%; padding-left: .2rem; }
-  .zone-input .btn { width: 100%; }
+  .zone-input {
+    display: grid; grid-template-columns: auto 1fr; gap: .55rem .6rem;
+    border-radius: 16px; padding: .75rem; align-items: center;
+  }
+  .zone-input input { width: 100%; padding: .35rem 0; }
+  .zone-input .btn { grid-column: 1 / -1; width: 100%; }
   .bento { grid-template-columns: 1fr; grid-auto-rows: auto; }
   .bento-tall { min-height: 420px; }
   .cable-price { justify-content: flex-start; }
